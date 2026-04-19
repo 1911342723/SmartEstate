@@ -7,7 +7,6 @@ import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   LeftOutlined,
-  SendOutlined,
   UserOutlined,
 } from '@ant-design/icons';
 import ReactMarkdown from 'react-markdown';
@@ -49,7 +48,7 @@ export default function OwnerChat() {
   const [sourcesExpanded, setSourcesExpanded] = useState<Record<number, boolean>>({});
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'auto' });
