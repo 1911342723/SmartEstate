@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" font-family="SimSun, serif">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4A90D9;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#357ABD;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#5CB85C;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#449D44;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F0AD4E;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#EC971F;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#D9534F;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#C9302C;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="g5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#9B59B6;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#8E44AD;stop-opacity:1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Title -->
+  <text x="450" y="35" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">SmartEstate AI物业管理系统总体架构图</text>
+
+  <!-- Layer 1: Presentation Layer -->
+  <rect x="30" y="55" width="840" height="90" rx="8" fill="url(#g1)" opacity="0.9"/>
+  <text x="50" y="78" font-size="14" fill="#fff" font-weight="bold">表现层 (Presentation Layer)</text>
+  <rect x="50" y="88" width="150" height="45" rx="5" fill="#fff" opacity="0.2"/>
+  <text x="125" y="115" text-anchor="middle" font-size="12" fill="#fff">PC管理端</text>
+  <text x="125" y="130" text-anchor="middle" font-size="10" fill="#ddd">React 18 + Ant Design</text>
+  <rect x="220" y="88" width="150" height="45" rx="5" fill="#fff" opacity="0.2"/>
+  <text x="295" y="115" text-anchor="middle" font-size="12" fill="#fff">业主移动端(H5)</text>
+  <text x="295" y="130" text-anchor="middle" font-size="10" fill="#ddd">React + 响应式布局</text>
+  <rect x="390" y="88" width="150" height="45" rx="5" fill="#fff" opacity="0.2"/>
+  <text x="465" y="115" text-anchor="middle" font-size="12" fill="#fff">员工移动端(H5)</text>
+  <text x="465" y="130" text-anchor="middle" font-size="10" fill="#ddd">工单/巡检/打卡</text>
+  <rect x="560" y="88" width="150" height="45" rx="5" fill="#fff" opacity="0.2"/>
+  <text x="635" y="115" text-anchor="middle" font-size="12" fill="#fff">数据大屏</text>
+  <text x="635" y="130" text-anchor="middle" font-size="10" fill="#ddd">ECharts + 实时看板</text>
+  <rect x="730" y="88" width="120" height="45" rx="5" fill="#fff" opacity="0.2"/>
+  <text x="790" y="115" text-anchor="middle" font-size="12" fill="#fff">AI对话窗口</text>
+  <text x="790" y="130" text-anchor="middle" font-size="10" fill="#ddd">SSE 流式交互</text>
+
+  <!-- Arrow -->
+  <line x1="450" y1="145" x2="450" y2="165" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#666"/>
+  </marker>
+
+  <!-- Layer 2: API Gateway -->
+  <rect x="30" y="165" width="840" height="55" rx="8" fill="url(#g5)" opacity="0.9"/>
+  <text x="50" y="190" font-size="14" fill="#fff" font-weight="bold">API网关层 (FastAPI + 中间件)</text>
+  <text x="300" y="205" font-size="11" fill="#ddd">JWT认证 | RBAC权限 | SSE豁免 | GZip压缩 | 接口限流 | 请求日志</text>
+
+  <!-- Arrow -->
+  <line x1="450" y1="220" x2="450" y2="240" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- Layer 3: Business Layer -->
+  <rect x="30" y="240" width="840" height="130" rx="8" fill="url(#g2)" opacity="0.9"/>
+  <text x="50" y="263" font-size="14" fill="#fff" font-weight="bold">业务逻辑层 (Modules - DDD领域驱动)</text>
+  <!-- Row 1 -->
+  <rect x="50" y="273" width="120" height="38" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="110" y="296" text-anchor="middle" font-size="11" fill="#fff">业主管理</text>
+  <rect x="180" y="273" width="120" height="38" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="240" y="296" text-anchor="middle" font-size="11" fill="#fff">收费财务</text>
+  <rect x="310" y="273" width="120" height="38" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="370" y="296" text-anchor="middle" font-size="11" fill="#fff">报修工单</text>
+  <rect x="440" y="273" width="120" height="38" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="500" y="296" text-anchor="middle" font-size="11" fill="#fff">装修管理</text>
+  <rect x="570" y="273" width="120" height="38" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="630" y="296" text-anchor="middle" font-size="11" fill="#fff">安防门禁</text>
+  <rect x="700" y="273" width="150" height="38" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="775" y="296" text-anchor="middle" font-size="11" fill="#fff">舆情监控</text>
+  <!-- Row 2 -->
+  <rect x="50" y="318" width="120" height="38" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="110" y="341" text-anchor="middle" font-size="11" fill="#fff">保洁绿化</text>
+  <rect x="180" y="318" width="120" height="38" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="240" y="341" text-anchor="middle" font-size="11" fill="#fff">停车管理</text>
+  <rect x="310" y="318" width="120" height="38" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="370" y="341" text-anchor="middle" font-size="11" fill="#fff">公告通知</text>
+  <rect x="440" y="318" width="120" height="38" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="500" y="341" text-anchor="middle" font-size="11" fill="#fff">数据交换</text>
+  <rect x="570" y="318" width="120" height="38" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="630" y="341" text-anchor="middle" font-size="11" fill="#fff">智能客服</text>
+  <rect x="700" y="318" width="150" height="38" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="775" y="341" text-anchor="middle" font-size="11" fill="#fff">数据大屏分析</text>
+
+  <!-- Arrow -->
+  <line x1="450" y1="370" x2="450" y2="390" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- Layer 4: AI Skills Layer -->
+  <rect x="30" y="390" width="840" height="80" rx="8" fill="url(#g3)" opacity="0.9"/>
+  <text x="50" y="413" font-size="14" fill="#fff" font-weight="bold">AI技能层 (Skills - LangGraph编排)</text>
+  <rect x="50" y="423" width="110" height="35" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="105" y="444" text-anchor="middle" font-size="10" fill="#fff">多模态报修</text>
+  <rect x="170" y="423" width="110" height="35" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="225" y="444" text-anchor="middle" font-size="10" fill="#fff">装修审图</text>
+  <rect x="290" y="423" width="110" height="35" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="345" y="444" text-anchor="middle" font-size="10" fill="#fff">保洁评估</text>
+  <rect x="410" y="423" width="110" height="35" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="465" y="444" text-anchor="middle" font-size="10" fill="#fff">绿化评估</text>
+  <rect x="530" y="423" width="110" height="35" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="585" y="444" text-anchor="middle" font-size="10" fill="#fff">舆情分析</text>
+  <rect x="650" y="423" width="110" height="35" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="705" y="444" text-anchor="middle" font-size="10" fill="#fff">财务分析</text>
+  <rect x="770" y="423" width="100" height="35" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="820" y="444" text-anchor="middle" font-size="10" fill="#fff">决策支持</text>
+
+  <!-- Arrow -->
+  <line x1="450" y1="470" x2="450" y2="490" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- Layer 5: Infrastructure -->
+  <rect x="30" y="490" width="840" height="80" rx="8" fill="url(#g4)" opacity="0.9"/>
+  <text x="50" y="513" font-size="14" fill="#fff" font-weight="bold">基础设施层 (Infrastructure)</text>
+  <rect x="50" y="523" width="160" height="35" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="130" y="544" text-anchor="middle" font-size="11" fill="#fff">PostgreSQL+PostGIS</text>
+  <rect x="220" y="523" width="120" height="35" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="280" y="544" text-anchor="middle" font-size="11" fill="#fff">pgvector向量库</text>
+  <rect x="350" y="523" width="120" height="35" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="410" y="544" text-anchor="middle" font-size="11" fill="#fff">Redis缓存队列</text>
+  <rect x="480" y="523" width="120" height="35" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="540" y="544" text-anchor="middle" font-size="11" fill="#fff">OpenAI API</text>
+  <rect x="610" y="523" width="120" height="35" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="670" y="544" text-anchor="middle" font-size="11" fill="#fff">Celery异步</text>
+  <rect x="740" y="523" width="120" height="35" rx="4" fill="#fff" opacity="0.2"/>
+  <text x="800" y="544" text-anchor="middle" font-size="11" fill="#fff">对象存储OSS</text>
+
+  <!-- Legend -->
+  <text x="450" y="600" text-anchor="middle" font-size="11" fill="#888">图4.1 SmartEstate AI物业管理系统总体架构图</text>
+  <text x="450" y="615" text-anchor="middle" font-size="11" fill="#888">Fig.4.1 Overall Architecture of SmartEstate AI Property Management System</text>
+</svg>

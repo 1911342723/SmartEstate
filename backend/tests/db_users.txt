@@ -1,0 +1,9 @@
+User: testuser99 | Phone: 13800138099
+Hashed: $2b$12$WGR3Vd.Jo7p6saEebobzquUsKiLNozCa707Y.Ag928AEjYlQ05uGe
+----------------------------------------
+User: ccc | Phone: 19906454305
+Hashed: $2b$12$jb4G31696Y8Hxs9OFUtH8e65BVRnAbsI3hS33iLhn1vOA2p4ks0Xu
+----------------------------------------
+User: c12 | Phone: 19906454306
+Hashed: $2b$12$aqh/zfaxEVihFrw68UXnJOcESTVzUarYvKzWi1vg3pkoWx.JB5pMC
+----------------------------------------

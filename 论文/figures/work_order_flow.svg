@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 520" font-family="SimSun, serif">
+  <defs>
+    <marker id="aw" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#555"/>
+    </marker>
+  </defs>
+
+  <text x="390" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#333">报修工单全流程处理时序</text>
+
+  <!-- Actors -->
+  <rect x="40" y="50" width="80" height="35" rx="5" fill="#BBDEFB" stroke="#1976D2"/>
+  <text x="80" y="73" text-anchor="middle" font-size="12" fill="#1565C0">业主</text>
+  <line x1="80" y1="85" x2="80" y2="490" stroke="#1976D2" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <rect x="190" y="50" width="80" height="35" rx="5" fill="#C8E6C9" stroke="#4CAF50"/>
+  <text x="230" y="73" text-anchor="middle" font-size="12" fill="#2E7D32">API服务</text>
+  <line x1="230" y1="85" x2="230" y2="490" stroke="#4CAF50" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <rect x="340" y="50" width="80" height="35" rx="5" fill="#E1BEE7" stroke="#9C27B0"/>
+  <text x="380" y="73" text-anchor="middle" font-size="12" fill="#6A1B9A">AI引擎</text>
+  <line x1="380" y1="85" x2="380" y2="490" stroke="#9C27B0" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <rect x="490" y="50" width="80" height="35" rx="5" fill="#FFE0B2" stroke="#FF9800"/>
+  <text x="530" y="73" text-anchor="middle" font-size="12" fill="#E65100">数据库</text>
+  <line x1="530" y1="85" x2="530" y2="490" stroke="#FF9800" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <rect x="640" y="50" width="80" height="35" rx="5" fill="#FFCDD2" stroke="#E91E63"/>
+  <text x="680" y="73" text-anchor="middle" font-size="12" fill="#AD1457">维修工</text>
+  <line x1="680" y1="85" x2="680" y2="490" stroke="#E91E63" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Message 1 -->
+  <line x1="80" y1="115" x2="225" y2="115" stroke="#555" stroke-width="1.5" marker-end="url(#aw)"/>
+  <text x="152" y="110" text-anchor="middle" font-size="10" fill="#333">1.提交报修(图片+描述+定位)</text>
+
+  <!-- Message 2 -->
+  <line x1="230" y1="145" x2="375" y2="145" stroke="#555" stroke-width="1.5" marker-end="url(#aw)"/>
+  <text x="302" y="140" text-anchor="middle" font-size="10" fill="#333">2.调用MultimodalRepairSkill</text>
+
+  <!-- Message 3 -->
+  <rect x="340" y="155" width="80" height="30" rx="3" fill="#F3E5F5" stroke="#CE93D8"/>
+  <text x="380" y="174" text-anchor="middle" font-size="10" fill="#6A1B9A">图像分析</text>
+
+  <!-- Message 4 -->
+  <line x1="375" y1="195" x2="235" y2="195" stroke="#555" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#aw)"/>
+  <text x="305" y="190" text-anchor="middle" font-size="10" fill="#333">3.返回故障分类+严重度</text>
+
+  <!-- Message 5 -->
+  <line x1="230" y1="225" x2="525" y2="225" stroke="#555" stroke-width="1.5" marker-end="url(#aw)"/>
+  <text x="377" y="220" text-anchor="middle" font-size="10" fill="#333">4.保存工单(PostGIS坐标)</text>
+
+  <!-- Message 6 -->
+  <rect x="190" y="245" width="80" height="30" rx="3" fill="#E8F5E9" stroke="#A5D6A7"/>
+  <text x="230" y="264" text-anchor="middle" font-size="10" fill="#2E7D32">空间派单</text>
+  <text x="310" y="264" font-size="9" fill="#666">PostGIS计算最近维修工</text>
+
+  <!-- Message 7 -->
+  <line x1="230" y1="290" x2="675" y2="290" stroke="#555" stroke-width="1.5" marker-end="url(#aw)"/>
+  <text x="452" y="285" text-anchor="middle" font-size="10" fill="#333">5.推送工单(故障详情+工具清单)</text>
+
+  <!-- Message 8 -->
+  <line x1="680" y1="320" x2="535" y2="320" stroke="#555" stroke-width="1.5" marker-end="url(#aw)"/>
+  <text x="607" y="315" text-anchor="middle" font-size="10" fill="#333">6.接单+签到(GPS校验)</text>
+
+  <!-- Message 9 -->
+  <rect x="640" y="335" width="80" height="30" rx="3" fill="#FFEBEE" stroke="#EF9A9A"/>
+  <text x="680" y="354" text-anchor="middle" font-size="10" fill="#C62828">现场维修</text>
+
+  <!-- Message 10 -->
+  <line x1="680" y1="380" x2="235" y2="380" stroke="#555" stroke-width="1.5" marker-end="url(#aw)"/>
+  <text x="457" y="375" text-anchor="middle" font-size="10" fill="#333">7.上传完工照片+费用确认</text>
+
+  <!-- Message 11 -->
+  <line x1="230" y1="410" x2="525" y2="410" stroke="#555" stroke-width="1.5" marker-end="url(#aw)"/>
+  <text x="377" y="405" text-anchor="middle" font-size="10" fill="#333">8.更新工单状态→已完成</text>
+
+  <!-- Message 12 -->
+  <line x1="225" y1="440" x2="85" y2="440" stroke="#555" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#aw)"/>
+  <text x="155" y="435" text-anchor="middle" font-size="10" fill="#333">9.通知评价</text>
+
+  <!-- Message 13 -->
+  <line x1="80" y1="470" x2="225" y2="470" stroke="#555" stroke-width="1.5" marker-end="url(#aw)"/>
+  <text x="152" y="465" text-anchor="middle" font-size="10" fill="#333">10.提交满意度评价</text>
+
+  <!-- Caption -->
+  <text x="390" y="510" text-anchor="middle" font-size="11" fill="#888">图5.2 报修工单全流程处理时序图</text>
+</svg>

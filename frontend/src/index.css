@@ -1,0 +1,696 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9f9f9;
+  --bg-card: #ffffff;
+  --bg-hover: #f0f0f0;
+  --text-primary: #000000;
+  --text-secondary: #666666;
+  --accent: #10a37f;
+  --accent-hover: #0d8a6b;
+  --success: #10a37f;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --border: #e5e5e5;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.025);
+  --glass: rgba(255, 255, 255, 0.9);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #000000;
+    --bg-secondary: #171717;
+    --bg-card: #212121;
+    --bg-hover: #2f2f2f;
+    --text-primary: #ececec;
+    --text-secondary: #b4b4b4;
+    --accent: #ffffff;
+    --accent-hover: #cccccc;
+    --border: #333333;
+    --glass: rgba(0, 0, 0, 0.9);
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ant Design Override for Minimalist Black/White */
+.ant-layout {
+  background: var(--bg-primary) !important;
+}
+
+.ant-menu {
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  border-right: none !important;
+}
+
+.ant-menu .ant-menu-item {
+  color: var(--text-secondary) !important;
+  border-radius: 6px;
+  margin: 2px 8px !important;
+  transition: all 0.15s ease;
+}
+
+.ant-menu .ant-menu-item:hover {
+  background: rgba(0, 0, 0, 0.06) !important;
+  color: var(--text-primary) !important;
+}
+
+.ant-menu .ant-menu-item-selected {
+  background: rgba(0, 0, 0, 0.08) !important;
+  color: var(--text-primary) !important;
+  font-weight: 600;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Minimalist Card Style */
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  transition: all 0.2s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--text-secondary);
+}
+
+/* Typography styles */
+.gradient-text {
+  color: var(--text-primary);
+  font-weight: bold;
+}
+
+.stat-number {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* SSE Stream Text */
+.stream-cursor::after {
+  content: '▋';
+  animation: blink 1s step-start infinite;
+  color: var(--accent);
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Markdown Report Styles */
+.markdown-report h1,
+.markdown-report h2,
+.markdown-report h3,
+.markdown-report h4 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.markdown-report h1 { font-size: 20px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.markdown-report h2 { font-size: 17px; }
+.markdown-report h3 { font-size: 15px; }
+.markdown-report h4 { font-size: 14px; color: var(--text-secondary); }
+
+.markdown-report p {
+  margin-bottom: 12px;
+}
+
+.markdown-report ul,
+.markdown-report ol {
+  padding-left: 20px;
+  margin-bottom: 12px;
+}
+
+.markdown-report li {
+  margin-bottom: 4px;
+}
+
+.markdown-report strong {
+  font-weight: 600;
+}
+
+.markdown-report hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 16px 0;
+}
+
+.markdown-report blockquote {
+  border-left: 3px solid var(--border);
+  padding-left: 12px;
+  margin: 12px 0;
+  color: var(--text-secondary);
+}
+
+.markdown-report code {
+  background: var(--bg-secondary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.markdown-report pre {
+  background: var(--bg-secondary);
+  padding: 12px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 12px 0;
+  font-size: 13px;
+}
+
+.markdown-report pre code {
+  background: none;
+  padding: 0;
+}
+
+.markdown-report table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 13px;
+}
+
+.markdown-report th,
+.markdown-report td {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.markdown-report th {
+  background: var(--bg-secondary);
+  font-weight: 600;
+}
+
+/* ==================== Mobile Styles ==================== */
+
+/* Staff mobile color tokens */
+.mobile-staff {
+  --mobile-accent: var(--text-primary);
+  --mobile-accent-light: var(--text-secondary);
+  --mobile-accent-bg: var(--bg-hover);
+  --mobile-gradient: var(--text-primary);
+}
+
+/* Owner mobile color tokens */
+.mobile-owner {
+  --mobile-accent: var(--text-primary);
+  --mobile-accent-light: var(--text-secondary);
+  --mobile-accent-bg: var(--bg-hover);
+  --mobile-gradient: var(--text-primary);
+}
+
+/* Mobile page container */
+.mobile-page {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  overflow-x: hidden;
+}
+
+/* Mobile top bar */
+.mobile-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.mobile-topbar-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+/* Mobile bottom tab bar */
+.mobile-tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: calc(60px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  padding-top: 6px;
+}
+
+.mobile-tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  padding: 4px 12px;
+  border: none;
+  background: none;
+  transition: all 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-tab-item .tab-icon {
+  font-size: 22px;
+  color: var(--text-secondary);
+  transition: color 0.15s ease;
+}
+
+.mobile-tab-item .tab-label {
+  font-size: 10px;
+  color: var(--text-secondary);
+  transition: color 0.15s ease;
+  line-height: 1.2;
+}
+
+.mobile-tab-item.active .tab-icon,
+.mobile-tab-item.active .tab-label {
+  color: var(--mobile-accent, var(--text-primary));
+  font-weight: 500;
+}
+
+/* Mobile card */
+.mobile-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  transition: border-color 0.15s ease;
+}
+
+.mobile-card:active {
+  border-color: var(--text-secondary);
+}
+
+/* Mobile section */
+.mobile-section {
+  padding: 0 16px;
+  margin-bottom: 20px;
+}
+
+.mobile-section-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+/* Mobile list item */
+.mobile-list-item {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-list-item:active {
+  background: var(--bg-hover);
+}
+
+.mobile-list-item:last-child {
+  border-bottom: none;
+}
+
+/* Mobile badge / tag */
+.mobile-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+/* Mobile stat card */
+.mobile-stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobile-stat-card .stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.mobile-stat-card .stat-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Mobile quick action grid */
+.mobile-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 0 16px;
+}
+
+.mobile-quick-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-quick-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: var(--bg-primary);
+  background: var(--text-primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.mobile-quick-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Mobile login page */
+.mobile-login-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  background: var(--bg-primary);
+}
+
+.mobile-login-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: var(--bg-primary);
+  background: var(--text-primary);
+  margin-bottom: 24px;
+}
+
+.mobile-login-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.mobile-login-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+}
+
+.mobile-login-form {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mobile-input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.mobile-input:focus {
+  border-color: var(--mobile-accent, var(--text-primary));
+}
+
+.mobile-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.mobile-btn-primary {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-btn-primary:active {
+  opacity: 0.8;
+}
+
+.mobile-btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Mobile empty state */
+.mobile-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.mobile-empty-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+  opacity: 0.4;
+}
+
+/* Mobile skeleton */
+.mobile-skeleton {
+  background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--bg-hover) 50%, var(--bg-secondary) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Mobile profile card */
+.mobile-profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 16px 24px;
+  gap: 12px;
+}
+
+.mobile-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: var(--text-secondary);
+}
+
+.mobile-profile-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.mobile-profile-role {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Mobile menu group */
+.mobile-menu-group {
+  margin: 0 16px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.mobile-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.1s ease;
+}
+
+.mobile-menu-item:last-child {
+  border-bottom: none;
+}
+
+.mobile-menu-item:active {
+  background: var(--bg-hover);
+}
+
+.mobile-menu-item-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.mobile-menu-item-left .menu-icon {
+  font-size: 18px;
+  color: var(--text-secondary);
+  width: 24px;
+  text-align: center;
+}
+
+.mobile-menu-item .menu-arrow {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* Mobile banner */
+.mobile-banner {
+  margin: 12px 16px;
+  border-radius: 14px;
+  padding: 24px 20px;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.mobile-banner-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+
+.mobile-banner-desc {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* Tab filter */
+.mobile-tab-filter {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-tab-filter::-webkit-scrollbar { display: none; }
+
+.mobile-filter-chip {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.15s ease;
+}
+
+.mobile-filter-chip.active {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  border-color: var(--text-primary);
+}
+
+/* Pull down to refresh indicator */
+.mobile-content {
+  padding: 0 0 24px;
+  flex: 1;
+}

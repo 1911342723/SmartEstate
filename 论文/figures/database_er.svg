@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 550" font-family="SimSun, serif">
+  <text x="425" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#333">核心数据库实体关系图(ER)</text>
+
+  <!-- Entity: property_houses -->
+  <rect x="20" y="60" width="200" height="140" rx="4" fill="#E3F2FD" stroke="#1976D2" stroke-width="1.5"/>
+  <rect x="20" y="60" width="200" height="28" rx="4" fill="#1976D2"/>
+  <text x="120" y="80" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">property_houses</text>
+  <text x="30" y="105" font-size="10" fill="#333">PK id (MD5)</text>
+  <text x="30" y="120" font-size="10" fill="#333">community_id</text>
+  <text x="30" y="135" font-size="10" fill="#333">building_id / unit_id</text>
+  <text x="30" y="150" font-size="10" fill="#333">house_no / area / layout</text>
+  <text x="30" y="165" font-size="10" fill="#333">FK owner_id</text>
+  <text x="30" y="180" font-size="10" fill="#333">status</text>
+
+  <!-- Entity: property_owners -->
+  <rect x="320" y="60" width="200" height="130" rx="4" fill="#E8F5E9" stroke="#4CAF50" stroke-width="1.5"/>
+  <rect x="320" y="60" width="200" height="28" rx="4" fill="#4CAF50"/>
+  <text x="420" y="80" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">property_owners</text>
+  <text x="330" y="105" font-size="10" fill="#333">PK id</text>
+  <text x="330" y="120" font-size="10" fill="#333">name / phone</text>
+  <text x="330" y="135" font-size="10" fill="#333">id_card (脱敏)</text>
+  <text x="330" y="150" font-size="10" fill="#333">house_ids</text>
+  <text x="330" y="165" font-size="10" fill="#333">auth_status</text>
+
+  <!-- Relation: houses - owners -->
+  <line x1="220" y1="130" x2="320" y2="110" stroke="#666" stroke-width="1.5"/>
+  <text x="270" y="115" text-anchor="middle" font-size="9" fill="#666">N:1</text>
+
+  <!-- Entity: repair_orders -->
+  <rect x="20" y="240" width="200" height="160" rx="4" fill="#FFF3E0" stroke="#FF9800" stroke-width="1.5"/>
+  <rect x="20" y="240" width="200" height="28" rx="4" fill="#FF9800"/>
+  <text x="120" y="260" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">repair_orders</text>
+  <text x="30" y="285" font-size="10" fill="#333">PK id</text>
+  <text x="30" y="300" font-size="10" fill="#333">FK owner_id</text>
+  <text x="30" y="315" font-size="10" fill="#333">FK house_id</text>
+  <text x="30" y="330" font-size="10" fill="#333">fault_type / images</text>
+  <text x="30" y="345" font-size="10" fill="#333">location_geom (PostGIS)</text>
+  <text x="30" y="360" font-size="10" fill="#333">status</text>
+  <text x="30" y="375" font-size="10" fill="#333">ai_analysis (JSON)</text>
+
+  <!-- Relation: orders - owners -->
+  <line x1="120" y1="240" x2="370" y2="190" stroke="#666" stroke-width="1.5"/>
+  <text x="245" y="210" text-anchor="middle" font-size="9" fill="#666">N:1</text>
+
+  <!-- Entity: fee_bills -->
+  <rect x="320" y="240" width="200" height="140" rx="4" fill="#FCE4EC" stroke="#E91E63" stroke-width="1.5"/>
+  <rect x="320" y="240" width="200" height="28" rx="4" fill="#E91E63"/>
+  <text x="420" y="260" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">fee_bills</text>
+  <text x="330" y="285" font-size="10" fill="#333">PK id</text>
+  <text x="330" y="300" font-size="10" fill="#333">FK owner_id / house_id</text>
+  <text x="330" y="315" font-size="10" fill="#333">fee_type / amount</text>
+  <text x="330" y="330" font-size="10" fill="#333">due_date</text>
+  <text x="330" y="345" font-size="10" fill="#333">pay_status</text>
+  <text x="330" y="360" font-size="10" fill="#333">幂等创建</text>
+
+  <!-- Entity: renovation_applications -->
+  <rect x="620" y="60" width="210" height="150" rx="4" fill="#F3E5F5" stroke="#9C27B0" stroke-width="1.5"/>
+  <rect x="620" y="60" width="210" height="28" rx="4" fill="#9C27B0"/>
+  <text x="725" y="80" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">renovation_applications</text>
+  <text x="630" y="105" font-size="10" fill="#333">PK id</text>
+  <text x="630" y="120" font-size="10" fill="#333">FK owner_id / house_id</text>
+  <text x="630" y="135" font-size="10" fill="#333">drawing_urls</text>
+  <text x="630" y="150" font-size="10" fill="#333">ai_audit_result (JSON)</text>
+  <text x="630" y="165" font-size="10" fill="#333">audit_status</text>
+  <text x="630" y="180" font-size="10" fill="#333">deposit</text>
+
+  <!-- Relation: renovation - owners -->
+  <line x1="620" y1="120" x2="520" y2="120" stroke="#666" stroke-width="1.5"/>
+  <text x="570" y="115" text-anchor="middle" font-size="9" fill="#666">N:1</text>
+
+  <!-- Entity: qa_inspections -->
+  <rect x="620" y="250" width="210" height="130" rx="4" fill="#E0F7FA" stroke="#00BCD4" stroke-width="1.5"/>
+  <rect x="620" y="250" width="210" height="28" rx="4" fill="#00BCD4"/>
+  <text x="725" y="270" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">qa_inspections</text>
+  <text x="630" y="295" font-size="10" fill="#333">PK id</text>
+  <text x="630" y="310" font-size="10" fill="#333">FK task_id / worker_id</text>
+  <text x="630" y="325" font-size="10" fill="#333">location_geom (PostGIS)</text>
+  <text x="630" y="340" font-size="10" fill="#333">image_url</text>
+  <text x="630" y="355" font-size="10" fill="#333">ai_score / ai_evaluation</text>
+
+  <!-- Entity: sentiment_logs -->
+  <rect x="320" y="420" width="200" height="110" rx="4" fill="#FFFDE7" stroke="#FBC02D" stroke-width="1.5"/>
+  <rect x="320" y="420" width="200" height="28" rx="4" fill="#FBC02D"/>
+  <text x="420" y="440" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">sentiment_logs</text>
+  <text x="330" y="465" font-size="10" fill="#333">PK id</text>
+  <text x="330" y="480" font-size="10" fill="#333">source / content</text>
+  <text x="330" y="495" font-size="10" fill="#333">sentiment_score (-1~1)</text>
+  <text x="330" y="510" font-size="10" fill="#333">topic_id</text>
+
+  <!-- Caption -->
+  <text x="425" y="545" text-anchor="middle" font-size="11" fill="#888">图4.3 核心数据库实体关系图</text>
+</svg>
