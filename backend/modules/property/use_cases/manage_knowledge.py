@@ -109,7 +109,10 @@ async def list_categories(db: AsyncSession) -> list[str]:
 
 async def create_knowledge(db: AsyncSession, data: KnowledgeCreate) -> KnowledgeResponse:
     """创建物业知识条目并生成向量嵌入。"""
-    embeddings = await create_embedding(data.content)
+    try:
+        embeddings = await create_embedding(data.content)
+    except Exception:
+        embeddings = []
 
     knowledge = PropertyKnowledge(
         title=data.title,
