@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
   # ==================== Database ====================
   postgres:
@@ -25,7 +23,7 @@ services:
 
   # ==================== Redis ====================
   redis:
-    image: redis:7-alpine
+    image: docker.m.daocloud.io/library/redis:7-alpine
     container_name: smartestate-redis
     restart: unless-stopped
     ports:

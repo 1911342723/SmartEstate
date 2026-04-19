@@ -1,16 +1,16 @@
 # Stage 1: Build
-FROM node:20-alpine AS builder
+FROM docker.m.daocloud.io/library/node:20-alpine AS builder
 
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm config set registry https://registry.npmmirror.com && npm ci
 
 COPY . .
 RUN npm run build
 
 # Stage 2: Serve with Nginx
-FROM nginx:alpine
+FROM docker.m.daocloud.io/library/nginx:alpine
 
 # Copy built files
 COPY --from=builder /app/dist /usr/share/nginx/html

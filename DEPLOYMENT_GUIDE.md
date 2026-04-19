@@ -177,6 +177,15 @@ npm run dev
 
 该方案适合快速部署整套环境。
 
+当前仓库的 Dockerfile 已默认切到国内常用镜像源：
+
+- Docker 基础镜像使用 `docker.m.daocloud.io`
+- Debian `apt` 使用清华源
+- Python `pip` 使用清华源
+- Node.js `npm` 使用 `npmmirror`
+
+如果远程机器仍然拉取超时，通常就是宿主机 Docker 网络本身有问题，需要额外配置 Docker daemon 的镜像加速。
+
 ### 4.1 启动全部服务
 
 在项目根目录执行：
@@ -184,6 +193,19 @@ npm run dev
 ```bash
 docker compose up -d --build
 ```
+
+Windows 用户也可以直接双击根目录脚本：
+
+```bat
+一键启动Docker部署.cmd
+```
+
+脚本会自动完成以下动作：
+
+- 检查 `docker` / `docker compose` 是否可用
+- 若根目录缺少 `.env`，自动从 `.env.example` 复制
+- 自动将根目录 `.env` 中的 `DEBUG` 调整为 `false`
+- 执行 `docker compose up -d --build`
 
 启动完成后包含以下容器：
 
