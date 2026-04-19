@@ -248,7 +248,7 @@ async def query_knowledge_stream(db: AsyncSession, request: RAGQueryRequest):
     if results:
         sources_data = {
             "type": "sources",
-            "data": [r.model_dump() for r in results]
+            "data": [r.model_dump(mode="json") for r in results]
         }
         logger.info(f"发送 sources 数据: {len(results)} 条")
         yield f"data: {json.dumps(sources_data, ensure_ascii=False)}\n\n"
