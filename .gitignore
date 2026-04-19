@@ -1,1 +1,44 @@
 /.env
+/backend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.benchmarks/
+
+# Virtual environments
+venv/
+.venv/
+/backend/venv/
+/backend/.venv/
+
+# Node
+node_modules/
+/frontend/node_modules/
+/frontend/tsconfig.tsbuildinfo
+
+# Build outputs
+dist/
+build/
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+
+# Logs and temp outputs
+*.log
+/backend/output.txt
+/backend/output2.txt
+/backend/output3.txt
+/backend/outputuv.txt
+/backend/test_list_properties_output.txt
+
+# Local temp / cache
+/backend/tmp/
+
+# Database exports
+/docker/current-db.full.sql
+/docker/current-db.data.sql

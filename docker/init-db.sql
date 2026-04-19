@@ -22,17 +22,17 @@ BEGIN
     -- 1. 初始化账号 (密码为 '123456', 采用 bcrypt hash)
     IF NOT EXISTS (SELECT 1 FROM users WHERE username = 'admin') THEN
       INSERT INTO users (id, username, phone, hashed_password, full_name, role, is_active, is_approved, created_at, updated_at) VALUES
-      ('usr-admin-01', 'admin', '13800000000', '$2b$12$8L6Qvm.DCadMU88gm1Mrr1.aTdABUB5ifSeFLEum6c8mgwuZQZMwoa', '超级管理员', 'admin', true, true, NOW(), NOW());
+      ('usr-admin-01', 'admin', '13800000000', '$2b$12$pq16Zvt0AZjFVLfV.dnREuB.NpgZqqO6wl3YfxiQaQ60maEyaD99G', '超级管理员', 'admin', true, true, NOW(), NOW());
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM users WHERE username = 'manager') THEN
       INSERT INTO users (id, username, phone, hashed_password, full_name, role, is_active, is_approved, created_at, updated_at) VALUES
-      ('usr-manager-01', 'manager', '13800000001', '$2b$12$8L6Qvm.DCadMU88gm1Mrr1.aTdABUB5ifSeFLEum6c8mgwuZQZMwoa', '物业经理', 'manager', true, true, NOW(), NOW());
+      ('usr-manager-01', 'manager', '13800000001', '$2b$12$pq16Zvt0AZjFVLfV.dnREuB.NpgZqqO6wl3YfxiQaQ60maEyaD99G', '物业经理', 'manager', true, true, NOW(), NOW());
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM users WHERE username = 'staff') THEN
       INSERT INTO users (id, username, phone, hashed_password, full_name, role, is_active, is_approved, created_at, updated_at) VALUES
-      ('usr-staff-01', 'staff', '13800000002', '$2b$12$8L6Qvm.DCadMU88gm1Mrr1.aTdABUB5ifSeFLEum6c8mgwuZQZMwoa', '普通员工', 'staff', true, true, NOW(), NOW());
+      ('usr-staff-01', 'staff', '13800000002', '$2b$12$pq16Zvt0AZjFVLfV.dnREuB.NpgZqqO6wl3YfxiQaQ60maEyaD99G', '普通员工', 'staff', true, true, NOW(), NOW());
     END IF;
 
   END IF;

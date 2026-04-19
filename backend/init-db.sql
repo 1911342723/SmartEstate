@@ -58,9 +58,9 @@ ON CONFLICT DO NOTHING;
 
 -- ===== 8. 用户 =====
 INSERT INTO users (id, username, phone, hashed_password, full_name, role, is_active, is_approved, created_at, updated_at) VALUES
-  ('usr-001', 'admin_demo', '13811111111', '$2b$12$Tjr8qwqr8SyJ4XWFLPmwdebGIkZUXYYUWxS2aG5kQdKn5SKPCunj4K', '系统管理员', 'admin', true, true, NOW(), NOW()),
-  ('usr-002', 'staff_demo', '13822222222', '$2b$12$Tjr8qwqr8SyJ4XWFLPmwdebGIkZUXYYUWxS2aG5kQdKn5SKPCunj4K', '王师傅', 'maintenance', true, true, NOW(), NOW()),
-  ('usr-003', 'owner_demo', '13833333333', '$2b$12$Tjr8qwqr8SyJ4XWFLPmwdebGIkZUXYYUWxS2aG5kQdKn5SKPCunj4K', '张业主', 'owner', true, true, NOW(), NOW())
+  ('usr-001', 'admin_demo', '13811111111', '$2b$12$pq16Zvt0AZjFVLfV.dnREuB.NpgZqqO6wl3YfxiQaQ60maEyaD99G', '系统管理员', 'admin', true, true, NOW(), NOW()),
+  ('usr-002', 'staff_demo', '13822222222', '$2b$12$pq16Zvt0AZjFVLfV.dnREuB.NpgZqqO6wl3YfxiQaQ60maEyaD99G', '王师傅', 'maintenance', true, true, NOW(), NOW()),
+  ('usr-003', 'owner_demo', '13833333333', '$2b$12$pq16Zvt0AZjFVLfV.dnREuB.NpgZqqO6wl3YfxiQaQ60maEyaD99G', '张业主', 'owner', true, true, NOW(), NOW())
 ON CONFLICT DO NOTHING;
 
 -- ===== 9. 房产 =====

@@ -40,9 +40,10 @@ BEGIN
     -- 3. 用户/房产/业主
     IF NOT EXISTS (SELECT 1 FROM users WHERE id = 'usr-001') THEN
         INSERT INTO users (id, username, phone, hashed_password, full_name, role, is_active, is_approved, created_at, updated_at) VALUES
-          ('usr-001', 'admin', '13811111111', '$2b$12$R.S4R./y5a.8w', '系统管理员', 'admin', true, true, NOW(), NOW()),
-          ('usr-002', 'staff_wang', '13822222222', '$2b$12$R.S4R./y5a.8w', '王师傅', 'maintenance', true, true, NOW(), NOW()),
-          ('usr-003', 'owner_zhang', '13800000001', '$2b$12$R.S4R./y5a.8w', '张三', 'owner', true, true, NOW(), NOW());
+          ('usr-001', 'admin', '13800000000', '$2b$12$pq16Zvt0AZjFVLfV.dnREuB.NpgZqqO6wl3YfxiQaQ60maEyaD99G', '系统管理员', 'admin', true, true, NOW(), NOW()),
+          ('usr-002', 'manager', '13800000001', '$2b$12$pq16Zvt0AZjFVLfV.dnREuB.NpgZqqO6wl3YfxiQaQ60maEyaD99G', '物业经理', 'manager', true, true, NOW(), NOW()),
+          ('usr-003', 'staff', '13800000002', '$2b$12$pq16Zvt0AZjFVLfV.dnREuB.NpgZqqO6wl3YfxiQaQ60maEyaD99G', '王师傅', 'staff', true, true, NOW(), NOW()),
+          ('usr-004', 'owner_demo', '13833333333', '$2b$12$pq16Zvt0AZjFVLfV.dnREuB.NpgZqqO6wl3YfxiQaQ60maEyaD99G', '张业主', 'owner', true, true, NOW(), NOW());
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM properties WHERE id = 'prop-001') THEN
@@ -51,7 +52,7 @@ BEGIN
           ('prop-002', 'A栋', '1单元', '102', 'residential', 89.0, 1, NOW(), NOW());
         
         INSERT INTO owners (id, user_id, name, phone, id_card, created_at) VALUES
-          ('owner-001', 'usr-003', '张三', '13800000001', '110105199001011234', NOW());
+          ('owner-001', 'usr-004', '张业主', '13833333333', '110105199001011234', NOW());
         
         INSERT INTO owner_properties (id, owner_id, property_id, is_primary) VALUES
           ('op-001', 'owner-001', 'prop-001', true);
@@ -60,19 +61,19 @@ BEGIN
     -- 4. 巡检、保洁、绿化 (QA)
     IF NOT EXISTS (SELECT 1 FROM inspection_tasks WHERE id = 'insp-001') THEN
         INSERT INTO inspection_tasks (id, task_type, title, description, target_location, location_name, allowed_radius, worker_id, scheduled_date, status, created_at) VALUES
-          ('insp-001', 'cleaning', '楼道清扫任务', '每日例行楼道清扫', ST_SetSRID(ST_MakePoint(116.4, 39.9), 4326), '1号楼', 50.0, 'usr-002', NOW(), 'completed', NOW()),
-          ('insp-002', 'greenery', '绿化修剪', '中心花园灌木修剪', ST_SetSRID(ST_MakePoint(116.4, 39.9), 4326), '中心花园', 50.0, 'usr-002', NOW(), 'completed', NOW()),
-          ('insp-003', 'security', '周界巡逻', '园区外围监控死角巡查', ST_SetSRID(ST_MakePoint(116.4, 39.9), 4326), '园区周界', 50.0, 'usr-002', NOW(), 'pending', NOW());
+          ('insp-001', 'cleaning', '楼道清扫任务', '每日例行楼道清扫', ST_SetSRID(ST_MakePoint(116.4, 39.9), 4326), '1号楼', 50.0, 'usr-003', NOW(), 'completed', NOW()),
+          ('insp-002', 'greenery', '绿化修剪', '中心花园灌木修剪', ST_SetSRID(ST_MakePoint(116.4, 39.9), 4326), '中心花园', 50.0, 'usr-003', NOW(), 'completed', NOW()),
+          ('insp-003', 'security', '周界巡逻', '园区外围监控死角巡查', ST_SetSRID(ST_MakePoint(116.4, 39.9), 4326), '园区周界', 50.0, 'usr-003', NOW(), 'pending', NOW());
 
         INSERT INTO qa_inspections (id, task_id, worker_id, location_geom, distance_to_target, location_verified, image_url, ai_score, ai_evaluation_summary, ai_deduction_reasons, created_at) VALUES
-          ('qa-001', 'insp-001', 'usr-002', ST_SetSRID(ST_MakePoint(116.4, 39.9), 4326), 0.1, true, 'https\\://example.com/c1.jpg', 98, '地面整洁', '[]', NOW()),
-          ('qa-002', 'insp-002', 'usr-002', ST_SetSRID(ST_MakePoint(116.4, 39.9), 4326), 0.2, true, 'https\\://example.com/g1.jpg', 85, '修剪平齐', '[]', NOW());
+          ('qa-001', 'insp-001', 'usr-003', ST_SetSRID(ST_MakePoint(116.4, 39.9), 4326), 0.1, true, 'https\\://example.com/c1.jpg', 98, '地面整洁', '[]', NOW()),
+          ('qa-002', 'insp-002', 'usr-003', ST_SetSRID(ST_MakePoint(116.4, 39.9), 4326), 0.2, true, 'https\\://example.com/g1.jpg', 85, '修剪平齐', '[]', NOW());
     END IF;
 
     -- 5. 装修管理
     IF NOT EXISTS (SELECT 1 FROM renovation_applications WHERE id = 'reno-001') THEN
         INSERT INTO renovation_applications (id, application_number, property_id, applicant_id, renovation_description, planned_start_date, planned_end_date, review_status, created_at, updated_at) VALUES
-          ('reno-001', 'RE001', 'prop-001', 'usr-003', '水电改造工程', '2026-04-01', '2026-05-01', 'approved', NOW(), NOW());
+          ('reno-001', 'RE001', 'prop-001', 'usr-004', '水电改造工程', '2026-04-01', '2026-05-01', 'approved', NOW(), NOW());
     END IF;
 
     -- 6. 舆情监控
